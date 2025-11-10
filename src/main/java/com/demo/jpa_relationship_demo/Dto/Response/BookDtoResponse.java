@@ -1,14 +1,16 @@
 package com.demo.jpa_relationship_demo.Dto;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@NoArgsConstructor
-@Setter
 @Getter
-public class AuthorDto {
+@Setter
+@NoArgsConstructor
+public class BookDtoDis {
+    private int id;
     @NotEmpty
-    private String name;
+    private String title;
 }

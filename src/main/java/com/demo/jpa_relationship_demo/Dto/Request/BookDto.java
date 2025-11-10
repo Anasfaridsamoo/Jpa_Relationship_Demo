@@ -10,6 +10,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class BookDto {
+    private int id;
     @NotEmpty
     private String title;
     @NotNull
