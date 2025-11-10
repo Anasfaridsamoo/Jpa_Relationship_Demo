@@ -1,7 +1,7 @@
-package com.demo.jpa_relationship_demo.Dto;
+package com.demo.jpa_relationship_demo.Dto.Response;
 
+import com.demo.jpa_relationship_demo.Dto.Request.AuthorDto;
 import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,8 +9,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class BookDtoDis {
+public class BookDtoResponse {
     private int id;
-    @NotEmpty
     private String title;
+    private AuthorDtoResponse author;
 }

@@ -1,5 +1,5 @@
-package com.demo.jpa_relationship_demo.Dto;
-
+package com.demo.jpa_relationship_demo.Dto.Request;
+import com.demo.jpa_relationship_demo.Dto.Response.AuthorDtoResponse;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -13,6 +13,4 @@ public class BookDto {
     private int id;
     @NotEmpty
     private String title;
-    @NotNull
-    private AuthorDto author;
 }

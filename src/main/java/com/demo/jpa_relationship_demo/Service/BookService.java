@@ -1,14 +1,14 @@
 package com.demo.jpa_relationship_demo.Service;
 
-import com.demo.jpa_relationship_demo.Dto.BookDto;
-import jakarta.persistence.criteria.CriteriaBuilder;
+import com.demo.jpa_relationship_demo.Dto.Request.BookDto;
+import com.demo.jpa_relationship_demo.Dto.Response.BookDtoResponse;
 
 import java.util.List;
 
 public interface BookService {
-    BookDto createBook(BookDto bookDto, Integer authorId);
-    BookDto updateBook(BookDto bookDto, Integer bookId);
-    BookDto getBookById(Integer bookId);
+    BookDtoResponse createBook(BookDto bookDto, Integer authorId);
+    BookDtoResponse updateBook(BookDto bookDto, Integer bookId);
+    BookDtoResponse getBookById(Integer bookId);
     void deleteBook(Integer bookId);
-    List<BookDto> getAllBooks();
+    List<BookDtoResponse> getAllBooks();
 }

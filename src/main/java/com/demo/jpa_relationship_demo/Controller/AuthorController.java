@@ -1,7 +1,7 @@
 package com.demo.jpa_relationship_demo.Controller;
 
-import com.demo.jpa_relationship_demo.Dto.AuthorDto;
-import com.demo.jpa_relationship_demo.Entities.Author;
+import com.demo.jpa_relationship_demo.Dto.Request.AuthorDto;
+import com.demo.jpa_relationship_demo.Dto.Response.AuthorDtoResponse;
 import com.demo.jpa_relationship_demo.PayLoad.ApiResponse;
 import com.demo.jpa_relationship_demo.Service.AuthorService;
 import lombok.RequiredArgsConstructor;
@@ -19,26 +19,26 @@ public class AuthorController {
 
     //Create
     @PostMapping("/authors")
-    ResponseEntity<AuthorDto> createAuthor(@RequestBody AuthorDto authorDto) {
-        AuthorDto author = this.authorService.createAuthor(authorDto);
+    ResponseEntity<AuthorDtoResponse> createAuthor(@RequestBody AuthorDto authorDto) {
+        AuthorDtoResponse author = this.authorService.createAuthor(authorDto);
        return new ResponseEntity<>(author, HttpStatus.CREATED);
     }
     //Update
     @PutMapping("/authors/{id}")
-    ResponseEntity<AuthorDto> updateAuthor(@RequestBody AuthorDto authorDto,@PathVariable Integer id) {
-        AuthorDto author = this.authorService.updateAuthor(authorDto, id);
+    ResponseEntity<AuthorDtoResponse> updateAuthor(@RequestBody AuthorDto authorDto,@PathVariable Integer id) {
+        AuthorDtoResponse author = this.authorService.updateAuthor(authorDto, id);
         return ResponseEntity.ok(author);
     }
     //Get
     @GetMapping("/authors/{id}")
-    ResponseEntity<AuthorDto> getAuthorById(@PathVariable Integer id) {
-        AuthorDto author = this.authorService.getAuthorById(id);
+    ResponseEntity<AuthorDtoResponse> getAuthorById(@PathVariable Integer id) {
+        AuthorDtoResponse author = this.authorService.getAuthorById(id);
         return ResponseEntity.ok(author);
     }
     //GetAll
     @GetMapping("/authors")
-    ResponseEntity<List<AuthorDto>> getAllAuthors() {
-        List<AuthorDto> authors = this.authorService.getAllAuthors();
+    ResponseEntity<List<AuthorDtoResponse>> getAllAuthors() {
+        List<AuthorDtoResponse> authors = this.authorService.getAllAuthors();
         return ResponseEntity.ok(authors);
     }
     //Delete
